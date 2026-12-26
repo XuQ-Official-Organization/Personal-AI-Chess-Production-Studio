@@ -4,23 +4,27 @@
 
 1. Parse the request and identify content type, domain, audience, language, target platforms, duration, and constraints.
 2. Resolve Creator DNA, selected Creator Profiles, and Production Recipes.
-3. Create a research plan when freshness or factual claims matter.
-4. Collect sources and create a claim ledger.
-5. Verify facts and label claims as confirmed, disputed, alleged, opinion, or unknown.
-6. For chess content, obtain the PGN/FEN/game record and run deterministic chess validation and engine analysis.
-7. Generate a structured creative brief.
-8. Generate script with source references attached to factual claims.
-9. Generate storyboard, scene list, narration, on-screen text, and asset plan.
-10. Build a dependency-aware production task graph.
-11. Reuse cached assets, recipes, and successful intermediate outputs.
-12. Generate missing assets using local models or deterministic tools.
-13. Produce scenes and animation.
-14. Generate narration, music placement, sound effects, and captions.
-15. Assemble the timeline and render a preview.
-16. Run quality checks.
-17. Present preview, editable project, warnings, and approval request.
-18. Render/export final output only after configured approval gates.
-19. Save project, assets, provenance, versions, and export metadata.
+3. The application-owned Creator Agent requests planning/reasoning from a configured external AI model.
+4. Create a research plan when freshness or factual claims matter.
+5. Collect sources using approved research tools and create a claim ledger.
+6. Verify facts and label claims as confirmed, disputed, alleged, opinion, or unknown.
+7. For chess content, obtain the PGN/FEN/game record and run deterministic chess validation and engine analysis.
+8. Generate a structured creative brief.
+9. Generate script with source references attached to factual claims.
+10. Generate storyboard, scene list, narration, on-screen text, and asset plan.
+11. Validate the model's structured outputs against application schemas and project constraints.
+12. Build a dependency-aware production task graph.
+13. Reuse cached assets, recipes, and successful intermediate outputs.
+14. Request external image/video/voice generation only for assets that require it and only through a verified, permitted, zero-cost adapter.
+15. Produce scenes and animation through the application-owned Production Engine and connected media tools.
+16. Generate narration, music placement, sound effects, and captions through eligible adapters or available assets.
+17. Assemble the timeline and render a preview.
+18. Run quality checks.
+19. Present preview, editable project, provider/model attribution, warnings, and approval request.
+20. Render/export final output only after configured approval gates.
+21. Save project, assets, provenance, versions, and export metadata.
+
+An LLM is not required to generate every frame or execute deterministic editing operations. The Production Engine owns assembly and project state.
 
 ## 2. Targeted AI revision
 
@@ -32,9 +36,10 @@ Natural-language examples:
 - “Keep the current script but change the visual treatment.”
 
 Revision engine requirements:
+- Use an external model to interpret the request when reasoning is needed.
 - Resolve the target object or time range.
 - Show the intended change when ambiguity is material.
-- Compute affected dependencies.
+- Compute affected dependencies in the application.
 - Regenerate only affected artifacts.
 - Preserve unrelated manual edits.
 - Record a revision event and allow undo/restore.
@@ -51,7 +56,7 @@ Support multi-track editing, trim/split/reorder, keyframes, transitions, effects
 
 - Import PGN/FEN or retrieve a game from an approved source.
 - Validate the notation and reconstruct the exact position sequence.
-- Run Stockfish analysis locally.
+- Run a deterministic chess engine analysis.
 - Detect key moments and candidate narrative points.
 - Generate visual board states from the validated game state.
 - Verify every narrated move and board transition against the same source game.
@@ -97,6 +102,13 @@ LLMs may explain engine results but must not be treated as the source of legal m
 - Correct resolution, aspect ratio, FPS, duration, and encoding.
 - No missing assets, black frames, corrupted output, or unexpected gaps.
 - Text safe areas and subtitle readability are checked.
+
+### Provider, budget, and security
+- Every external provider/model is identified.
+- Free quota and paid/free classification are checked before execution.
+- Paid endpoints are rejected under Strict $0.
+- Private data transfer follows consent rules.
+- Model tool calls are schema-validated and permission-checked.
 
 ### Rights and safety
 - Asset rights and attribution are recorded.
