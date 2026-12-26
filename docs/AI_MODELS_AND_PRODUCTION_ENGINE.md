@@ -132,3 +132,12 @@ Example: "Replace scene 3, keep the narration, and make the animation slower."
 ## 11. Status
 
 This is an approved architectural direction and design specification. It is not evidence that any provider integration, agent, engine, editor, or media workflow has been implemented or tested.
+
+
+## 8. Engine-first, provider-optional, self-improving direction
+
+The application-owned Production Engine is the primary production system. Kilo is the preferred initial AI gateway candidate, subject to verification. External media providers are optional extensions admitted only for documented capability gaps. Native deterministic production and procedural tools are preferred when they meet the requirement.
+
+The Production Engine must have a controlled self-improvement subsystem that learns from approved corrections, production outcomes, QA results, failures, and operational metrics. It proposes and evaluates changes to recipes, templates, presets, validators, caching, task scheduling, and deterministic settings. Improvements must be versioned, explainable, tested against regression projects, and reversible. Material changes require user approval.
+
+Self-improvement does not authorize autonomous source-code modification, secret/security changes, production migrations, paid execution, or deployment. Kilo may assist with reasoning, but evidence collection, evaluation, versioning, and rollback are application-owned and must continue without Kilo.
