@@ -81,3 +81,10 @@ Do not assume that publicly viewable content is free to reuse. Do not copy compl
 - Preview destination, title, description, visibility, and attached media before submission.
 - Never store external account passwords in plain text.
 - Support revocation of integration access.
+
+
+## Self-improvement data and privacy
+
+Store learning evidence as structured, provenance-linked records, not as unbounded hidden memory. Records should identify the project and version, task/scene/asset, engine and recipe versions, observation source, consent scope, evaluation result, and retention policy.
+
+Keep project-local learning separate from global Creator DNA and shared recipes. Do not promote a one-off edit into a permanent preference without explicit approval. Provide controls to inspect, disable, export, and delete learning records. Private project data must not be transmitted to external models or used for external model training without explicit informed consent. Preserve audit history for accepted changes while respecting deletion and retention requirements.
