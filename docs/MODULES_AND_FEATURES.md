@@ -11,12 +11,15 @@ All modules below are part of the approved scope. Implementation status is **Not
 
 ## 2. AI Creator
 - Chat-like natural-language creation interface.
+- External-model-backed reasoning through replaceable gateway adapters.
+- Application-owned Creator Agent and tool-calling loop.
 - Prompt and brief interpretation.
 - Clarification only when required.
 - Multi-step autonomous production requests.
 - Context-aware project continuation.
 - User approvals and checkpoints.
 - Natural-language project revisions.
+- Provider/model attribution and token/quota visibility.
 
 ## 3. Discover and Research Center
 - Trending topic discovery.
@@ -45,7 +48,7 @@ All modules below are part of the approved scope. Implementation status is **Not
 ## 5. Chess Intelligence domain pack
 - PGN/FEN import, export, and validation.
 - Legal move validation and game reconstruction.
-- Stockfish analysis integration.
+- Chess engine integration.
 - Opening, middlegame, endgame, and tactical motif recognition.
 - Blunders, inaccuracies, missed wins, sacrifices, and key-moment detection.
 - Move arrows, highlights, evaluation bar, variations, and annotations.
@@ -65,7 +68,7 @@ All modules below are part of the approved scope. Implementation status is **Not
 - Claim/source links attached to relevant lines.
 
 ## 7. Video Production Engine
-- Scene graph and timeline generation.
+- Application-owned scene graph, timeline, and dependency graph.
 - Procedural 2D and 3D animation.
 - Reusable characters, objects, chess pieces, sets, and environments.
 - Camera paths, lighting, depth, particles, and motion graphics.
@@ -73,8 +76,10 @@ All modules below are part of the approved scope. Implementation status is **Not
 - B-roll and image/video placement.
 - Background music and sound effects.
 - Voiceover and subtitle synchronization.
-- Composition, rendering, encoding, and thumbnails.
+- Composition, render orchestration, encoding, and thumbnails.
+- Integration with replaceable external image/video/audio generation adapters.
 - Selective scene and asset regeneration.
+- The engine must not depend on an LLM to generate every frame or execute every deterministic edit.
 
 ## 8. Professional Video Editor
 - Multi-track video, audio, text, graphics, and effects timeline.
@@ -95,9 +100,10 @@ All modules below are part of the approved scope. Implementation status is **Not
 - Chess-specific board and piece animation.
 - Procedural templates and parameterized motion.
 - Preview quality and final render settings.
+- Optional integration with external generative media services.
 
 ## 10. Voice and Audio Studio
-- Local text-to-speech.
+- External TTS/voice provider adapters.
 - Voice selection and permitted custom voice workflows.
 - Pronunciation dictionary and chess terminology.
 - Emotion, pacing, pauses, and emphasis controls where supported.
@@ -105,6 +111,7 @@ All modules below are part of the approved scope. Implementation status is **Not
 - Transcription and subtitle generation.
 - Music, sound effect, mixing, mastering, and noise cleanup.
 - Per-scene voice regeneration.
+- Separate provider capability and free-quota reporting.
 
 ## 11. Creative Resources
 - Media Library for images, video, audio, fonts, models, and generated assets.
@@ -116,17 +123,19 @@ All modules below are part of the approved scope. Implementation status is **Not
 - Asset tagging, search, deduplication, license metadata, and cache management.
 
 ## 12. Render Center and Export Studio
-- Durable render queue and progress.
-- Pause, cancel, retry, and resume.
+- Application-owned render orchestration and durable job queue.
+- Progress, pause, cancel, retry, and resume.
 - Render presets and hardware-aware quality settings.
 - Landscape, portrait, square, and custom aspect ratios.
 - Resolution, FPS, bitrate, codec, audio settings.
 - YouTube, Shorts, TikTok, and Reels export profiles.
 - Thumbnail, title, description, tags, and hashtag assistance.
+- Optional external render/media adapters; paid cloud rendering is not mandatory.
 - Optional direct publishing adapters; publishing always requires explicit user approval.
 
 ## 13. Usage and Administration
-- Token/model usage accounting for local and external models.
+- Token/model usage accounting for external models.
+- Media provider quota and generation usage accounting.
 - CPU, GPU, RAM, storage, and render-time monitoring.
 - Provider/model registry and health.
 - Hard zero-spend policy enforcement.
@@ -135,9 +144,11 @@ All modules below are part of the approved scope. Implementation status is **Not
 
 ## 14. Cross-cutting requirements
 - Android and Desktop applications.
-- Offline and degraded operation.
+- No mandatory self-hosted AI model runtime.
+- External AI and media services behind replaceable adapters.
+- Offline and degraded operation for locally available projects and deterministic features.
 - Shared portable project format.
-- Local-first storage and optional user-controlled sync.
+- User-controlled storage and optional sync.
 - Accessibility and localization (Filipino and English baseline).
 - Privacy, licensing, provenance, and safety.
 - Automated, integration, performance, recovery, and platform tests.
