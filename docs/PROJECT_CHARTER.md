@@ -30,7 +30,7 @@ A creator reference request must resolve to a reusable profile or trigger an aut
 5. **Professional editability:** generated projects remain fully editable.
 6. **Targeted regeneration:** regenerate only affected assets, scenes, audio, captions, or dependent outputs.
 7. **Reusable intelligence:** cache approved research, assets, prompts/configurations, scene recipes, and production decisions.
-8. **Local-first:** core functions should work without mandatory paid cloud services.
+8. **External AI, application-owned engine:** do not require users to self-host AI models; the application owns the Creator Agent, Orchestrator, Production Engine, editor, project state, and execution policies.
 9. **Strict $0:** no paid APIs, subscriptions, credits, card-required trials, or automatic billing.
 10. **Provider independence:** no single model, API vendor, or hosted service may be a mandatory dependency.
 11. **Truth and provenance:** research claims, chess facts, assets, and licenses must be traceable.
@@ -39,10 +39,12 @@ A creator reference request must resolve to a reusable profile or trigger an aut
 ## 4. Platforms
 
 - **Android:** installed app for creation requests, research review, project management, approvals, preview, and practical editing.
-- **Desktop:** installed app for full editing, local model execution, advanced animation, asset management, and heavy rendering.
+- **Desktop:** installed app for full editing, advanced animation, asset management, and heavy rendering.
 - **Shared project model:** Android and Desktop work with the same portable project format. Synchronization may use local network or user-controlled transfer; no paid cloud is assumed.
 
 Android is not assumed to perform every heavy render. A desktop render worker may execute heavy tasks while Android remains the controller and review surface.
+
+The application does not require a user-operated self-hosted AI model server. External AI model gateways and separate external media-generation services are accessed through replaceable adapters. Desktop may still perform application-owned editing, media processing, caching, and rendering locally; that is distinct from hosting AI models.
 
 ## 5. Scope boundary
 
@@ -62,7 +64,7 @@ Strict $0 means:
 - No automatic billing or automatic plan upgrades.
 - No hidden paid dependency in a default workflow.
 
-Free hosted quotas are optional and non-guaranteed. If a free quota is exhausted or terms change, the app must fall back to local execution or clearly report that the optional capability is unavailable.
+Free hosted quotas are optional and non-guaranteed. If a free quota is exhausted or terms change, the app must stop that operation, use an eligible non-paid alternative, or clearly report that the optional capability is unavailable. It must never silently use a paid service.
 
 ## 7. Intellectual property and creator references
 
