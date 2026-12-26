@@ -2,76 +2,89 @@
 
 ## 1. Architectural model
 
-Use a modular, local-first architecture with clear boundaries between the application shell, creator intelligence, orchestration, domain packs, production engines, storage, and provider adapters.
+Use an **external-AI, application-owned production architecture**. The application does not build or train its own foundational LLM, image model, or video model, and users must not be required to self-host AI model infrastructure. External AI services provide intelligence through replaceable adapters. The application owns its Creator Agent, orchestration, project state, production logic, editing model, tool integrations, and quality gates.
+
+The OpenCode analogy is useful:
+- AI model = the brain that reasons and generates instructions/content.
+- Kilo or another gateway = the access/router layer that connects the app to models.
+- OpenCode-like application agent = the body/agent that turns model decisions into controlled tool operations.
+- Universal Creator Studio Production Engine = the specialized production system that executes media workflows and maintains editable projects.
+
+The analogy is conceptual, not an instruction to copy OpenCode internals or assume every provider exposes identical capabilities.
 
 ```mermaid
 flowchart TD
-  A[Android App] --> C[Application API / Project Workspace]
+  A[Android App] --> C[Universal Creator Studio Application]
   B[Desktop App] --> C
   C --> D[AI Creator Interface]
-  D --> E[Production Autopilot / Orchestrator]
-  E --> F[Creator DNA]
-  E --> G[Creator Profile Intelligence]
-  E --> H[Recipe and Template Registry]
-  E --> I[Task Graph / Durable Queue]
-  I --> J[Provider Router]
-  J --> K[Local LLM Runtime]
-  J --> L[Optional Free Research Adapters]
-  J --> M[Local Image / Speech Models]
-  E --> N[Domain Packs]
-  N --> O[Chess Intelligence Pack]
-  E --> P[Production Engine]
-  P --> Q[Procedural 2D / 3D]
-  P --> R[Blender]
-  P --> S[Remotion or equivalent compositor]
-  P --> T[FFmpeg]
-  E --> U[Quality Assurance]
-  C --> V[Project Database and Asset Store]
-  P --> V
-  U --> W[Editable Project + Export]
-  W --> V
+  D --> E[Creator Agent and Orchestrator]
+  E <--> F[AI Gateway Adapter]
+  F <--> G[External AI Models]
+  E --> H[Tool Registry and Permission Broker]
+  H --> I[Research and Verification Tools]
+  H --> J[External Image / Video / Voice Providers]
+  H --> K[Production Engine]
+  K --> L[Scene Graph and Timeline]
+  K --> M[Animation and Composition]
+  K --> N[Audio and Caption Pipeline]
+  K --> O[Render and Export]
+  E --> P[Creator DNA / Profiles / Recipes]
+  E --> Q[Durable Task Graph]
+  C --> R[Project Database and Asset Store]
+  K --> R
+  O --> S[Editable Project + Final Video]
+  S --> R
 ```
 
 ## 2. Major architectural layers
 
 ### Application shell
-- Native-feeling Android and Desktop installed experiences.
+- Installed Android and Desktop experiences.
 - Persistent workspace, navigation, notifications, project list, and settings.
-- Responsive interaction model; desktop exposes advanced controls without making mobile unusable.
-- The UI may use shared web technology inside a native desktop/mobile shell, but users must not be required to manually navigate to a hosted website.
+- Desktop exposes advanced editing and production controls.
+- Users are not required to remember or manually visit a hosted website.
 
-### Creator intelligence
-- Intent classification and content brief extraction.
-- Creator DNA and reference profile retrieval.
-- Research planning and claim verification.
-- Script, storyboard, scene, and production-plan generation.
-- Quality evaluation and revision planning.
+### AI Creator Interface
+- Chat-like natural-language creation interface.
+- Accepts requests such as "create a trending chess documentary" and maintains project context.
+- Shows plans, progress, provider/model attribution, approvals, warnings, and results.
+- Supports natural-language changes to existing projects.
 
-### Production Autopilot
-- Converts the user's request into a dependency-aware task graph.
-- Runs independent tasks in parallel where safe.
-- Persists task state and intermediate artifacts.
-- Supports retries, cancellation, pause/resume, checkpoints, and crash recovery.
-- Avoids repeating successful work.
-- Routes tasks to local tools or optional external services according to policy.
+### Creator Agent and Orchestrator
+- Application-owned agent loop that interprets model outputs and invokes approved tools.
+- Converts creative intent into structured briefs, production plans, and task graphs.
+- Maintains durable state, checkpoints, retries, cancellation, pause/resume, and recovery.
+- Validates tool arguments and outputs; model text is never executed as unrestricted code.
+- Enforces permissions, budget policy, data-transfer consent, and approval gates.
+- Avoids repeating successful work and records provenance for each operation.
 
-### Provider adapter and router
-- Stable internal interfaces for language models, research, image generation, speech, transcription, and optional generative video.
-- Capability discovery, hardware fit, license metadata, model availability, latency, quality, and cost policy.
-- Local provider is the default.
-- External free providers are opt-in and may be unavailable or quota-limited.
-- Strict $0 policy blocks any paid endpoint, billing activation, or automatic upgrade.
+### External AI gateway and model adapters
+- Gateway adapter provides a stable application interface to external reasoning and language models.
+- Kilo Gateway is a candidate initial integration, subject to current API, authentication, tool-calling, model-catalog, privacy, quota, and zero-cost verification.
+- Other compatible gateways/providers may be added without changing the Production Engine.
+- Model selection is capability-aware; different tasks may use different models.
+- The application must not assume that a gateway's model catalog includes image, audio, or video generation merely because it supports many language models.
+- No single gateway is a permanent mandatory dependency.
+
+### Tool registry and permission broker
+- Exposes explicit tools for research, source verification, media generation, asset management, scene creation, editing, rendering, and export.
+- Each tool declares input/output schema, capability, network use, data transmitted, cost class, license/rights constraints, and side effects.
+- The permission broker prevents unsafe, unauthorized, paid, or out-of-scope operations.
+- Model-generated tool requests are proposals; the application validates and authorizes them before execution.
+
+### Production Engine
+- Application-owned subsystem; not an AI model and not a provider API wrapper.
+- Owns the editable project representation, scene graph, timeline, dependencies, asset references, transitions, effects, audio tracks, captions, and render configuration.
+- Executes deterministic operations such as trimming, compositing, sequencing, synchronization, transitions, encoding, and export.
+- Coordinates external media-generation adapters when a scene needs generated imagery, video, or speech.
+- Supports procedural animation, reusable compositions, templates, and cached assets where appropriate.
+- Can assemble a video from existing, user-supplied, licensed, generated, or procedural assets without asking an LLM to generate every frame.
+- Keeps project structure editable after export.
 
 ### Domain packs
-- Chess is the first domain pack.
-- A domain pack contributes specialized terminology, factual data sources, rules, validators, templates, scene types, and quality checks.
+- Chess is the first specialized domain pack.
+- A domain pack contributes terminology, authoritative data sources, rules, validators, templates, scene types, and quality checks.
 - Future domains must be addable without hard-coding them into the core orchestrator.
-
-### Production engine
-- Reusable scene graph and timeline.
-- Procedural animation and reusable assets.
-- 2D/3D composition, camera, lighting, particles, typography, motion graphics, transitions, audio mixing, captions, and rendering.
-- Prefer deterministic tools for repeatable work; use generative media selectively when locally feasible.
 
 ### Quality assurance
 - Research provenance and claim checks.
@@ -82,38 +95,53 @@ flowchart TD
 - Render integrity, frame rate, resolution, missing assets, and timeline validation.
 - Rights/license checks and attribution metadata.
 
-## 3. Provider categories and internal interfaces
+## 3. AI model vs. application engine
 
-Define adapters for:
-- LLM / reasoning.
-- Embedding and semantic retrieval.
+| Concern | External AI model | Our application / engine |
+|---|---|---|
+| Natural-language understanding | Primary capability | Supplies context and validates interpretation |
+| Creative reasoning and planning | Primary capability | Defines workflow, constraints, and structured outputs |
+| Script/storyboard drafting | Can generate drafts | Stores, validates, versions, and routes them |
+| Tool selection | Can suggest tool calls | Owns tool registry, permission checks, and execution |
+| Project persistence | Not guaranteed | Owns project database, history, and recovery |
+| Scene/timeline representation | Can propose changes | Owns editable canonical representation |
+| Media generation | Only if model/service explicitly supports it | Integrates eligible external media tools |
+| Editing and rendering | Not inherently provided by an LLM | Executes via production subsystems and media tools |
+| Selective regeneration | Can reason about desired changes | Computes dependencies and executes only affected tasks |
+| Cost and security policy | Provider-dependent | Enforces hard application-level policy |
+
+Do not duplicate foundation-model research or train a proprietary model as a prerequisite. Build the specialized application capabilities that general-purpose models do not provide as a persistent, verifiable production workspace.
+
+## 4. Provider categories and internal interfaces
+
+Define replaceable adapters for:
+- LLM / reasoning / tool calling.
+- Embedding and semantic retrieval (only if needed).
 - Search and research.
 - Image generation and editing.
-- Video generation (optional, not a core dependency).
+- Video generation.
 - Text-to-speech.
 - Speech-to-text.
-- Audio processing.
-- Chess engine.
-- Rendering and media processing.
+- Audio generation and processing.
+- Optional stock/media asset catalogs.
 - Storage and synchronization.
+- Optional remote rendering workers.
 
-A provider adapter must declare capabilities, offline behavior, model/runtime version, hardware requirements, license, network requirement, quota status, and cost classification.
+A gateway for language models is not automatically a media-generation provider. Keep separate capability interfaces and verify every provider's actual endpoint support.
 
-## 4. Local-first execution model
+Each adapter declares capabilities, supported operations, model/runtime version, license, network requirement, quota, pricing/cost classification, data handling, retention/training policy where known, and fallback behavior.
 
-- Local LLM runtime: candidate Ollama and/or llama.cpp.
-- Local database: SQLite initially; schema must support migration.
-- Local asset storage: filesystem with content hashes and metadata.
-- Chess analysis: Stockfish plus a rules-compliant chess library.
-- 3D: Blender.
-- Media assembly: FFmpeg.
-- Speech recognition: Whisper-compatible local implementation.
-- TTS: evaluate Kokoro and Piper; verify Filipino voice quality before selection.
-- Image generation: evaluate ComfyUI workflows and compatible open-weight models; verify model license and device requirements.
+## 5. External-first execution model
 
-These are candidates, not final locked dependencies. Validate license, platform support, hardware fit, and reproducible installation before adoption.
+- No user-operated self-hosted AI model runtime is required.
+- External model gateways are used for reasoning and other supported model capabilities.
+- External media services are integrated independently for image, video, and voice generation.
+- The application-owned Production Engine performs deterministic editing, composition, orchestration, project management, and export.
+- If an external free quota is unavailable, the app must report the limitation and offer deterministic/reusable alternatives where possible; it must not silently invoke a paid service.
+- Local desktop execution may be used for ordinary application operations, media processing, caching, and rendering where appropriate, but it must not become a requirement to host an AI model.
+- Internet is required for live research and remote providers; projects should remain browsable/editable offline to the extent their assets and tools are available.
 
-## 5. Android/Desktop responsibility split
+## 6. Android/Desktop responsibility split
 
 Android:
 - Request authoring and chat.
@@ -121,26 +149,26 @@ Android:
 - Project browsing and asset selection.
 - Preview, approvals, comments, and targeted edits.
 - Lightweight timeline and caption adjustments.
-- Local or remote-worker task monitoring.
+- Task and remote-render monitoring.
 
 Desktop:
 - Full multi-track timeline editor.
-- Local model execution and model management.
-- 2D/3D scene authoring.
-- Blender rendering and batch jobs.
-- Advanced audio/video processing.
-- Bulk asset and project operations.
+- Advanced 2D/3D scene authoring and media processing.
+- Large-project asset management.
+- Advanced rendering and batch jobs.
+- Optional user-controlled worker for heavy local rendering; no paid cloud worker is mandatory.
 
-Heavy tasks can be delegated to a user-controlled desktop worker. Do not require a paid cloud worker.
-
-## 6. Reliability requirements
+## 7. Reliability and safety requirements
 
 - Durable task queue and checkpointed task outputs.
 - Idempotent task execution where possible.
 - Asset and output content hashes.
 - Dependency graph for selective regeneration.
-- Crash recovery and render resume where engine supports it.
+- Crash recovery and render resume where supported.
 - Atomic project saves and schema migrations.
-- Clear degraded/offline mode.
-- Provider timeouts, retries with limits, circuit breakers, and safe fallback.
-- No silent substitution that changes a user's creative intent.
+- Clear offline/degraded mode.
+- Provider timeouts, bounded retries, circuit breakers, and safe fallback.
+- No silent substitution that changes creative intent or cost.
+- No unrestricted shell/code execution based solely on model output.
+- User consent before sending private project data to external providers.
+- Strict $0 enforcement at the application boundary.
