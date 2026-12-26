@@ -146,3 +146,26 @@ Every completion claim should include:
 - Reviewer/owner approval where required.
 
 Do not convert a proposed or planned feature into a verified status without evidence.
+
+
+## 6. Additional acceptance gates: provider independence and self-improvement
+
+### Provider-optional architecture
+- [ ] Editing, project management, deterministic scene creation, composition, and export from available assets work with external media providers disconnected.
+- [ ] Kilo is integrated only after API/authentication/tool-calling, privacy, quota, and Strict $0 verification.
+- [ ] A provider is added only against a documented capability gap and verified endpoint/rights/cost evidence.
+- [ ] Provider adapters can be disabled or replaced without rewriting the Production Engine.
+- [ ] Multiple credentials respect actual key/account/organization/upstream quota scope; tests prove no quota-evasion rotation.
+- [ ] Rate limits, reset windows, cooldown, requalification, and shared-quota exhaustion are tested.
+- [ ] Paid endpoints, models, fallback, billing activation, and upgrades are blocked by automated tests.
+
+### Self-improvement system
+- [ ] Learning signals have provenance and a defined privacy scope.
+- [ ] Candidate improvements are evaluated against golden projects and regression tests.
+- [ ] Quality and efficiency are measured against a recorded baseline.
+- [ ] Material changes require approval; automatic changes are low-risk, explicitly authorized, and reversible.
+- [ ] Improvement history is versioned, explainable, auditable, and rollback-capable.
+- [ ] Project-local preferences do not silently become global Creator DNA.
+- [ ] Private project data is not transmitted externally or used for external model training without explicit informed consent.
+- [ ] No autonomous source-code, secrets, security-policy, production database, paid-service, or deployment changes occur.
+- [ ] Deterministic evidence collection and evaluation work when Kilo is unavailable.
