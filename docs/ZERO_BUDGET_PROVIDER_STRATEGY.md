@@ -1,120 +1,144 @@
 # Strict $0 Provider Strategy
 
-## 1. Binding budget policy
+## 1. Binding budget and hosting policy
 
-**Strict $0 is a hard product requirement.** The default application must not depend on paid services.
+**Strict $0 is a hard product requirement.** The application must not require paid AI, media, hosting, storage, or rendering services.
 
 Prohibited by default:
 - Paid API calls.
-- Subscriptions.
-- Credit purchases.
+- Subscriptions, credit purchases, or paid plans.
 - Card-required trials.
 - Paid cloud rendering.
 - Mandatory paid hosting or storage.
 - Automatic billing, plan upgrades, or paid fallback.
-- Any hidden charge triggered by a default workflow.
+- Hidden charges triggered by a default workflow.
 
-A free tier is not considered a permanent guarantee. It is optional, quota-limited, and must be disabled or gracefully bypassed when its terms or availability change.
+The user does not want to operate or self-host AI model infrastructure. Therefore, the product architecture is **external-first for AI inference**, not local-model-first. This does not mean the app itself is outsourced: the application, Creator Agent, Orchestrator, project system, Production Engine, editing experience, and policy enforcement remain application-owned.
 
-## 2. Primary strategy: local-first
+A free tier is not a permanent guarantee. It is optional, quota-limited, and must be disabled or gracefully bypassed when unavailable.
 
-Use local runtimes and open-source software where practical. The following are candidate technologies, not yet verified final selections:
+## 2. Provider roles must remain separate
 
-| Capability | Candidate | Notes |
-|---|---|---|
-| Local LLM runtime | Ollama | Simple local model management |
-| Alternative inference runtime | llama.cpp | CPU/GPU and quantized model flexibility |
-| Model discovery | Hugging Face | Verify individual model license and hardware fit |
-| Image workflow | ComfyUI | Local node-based image workflows |
-| Image models | Open-weight models such as FLUX family variants | Verify exact model license, redistribution, hardware, and commercial/personal-use terms |
-| 3D | Blender | Procedural scenes and animation |
-| Media processing | FFmpeg | Encoding, muxing, conversion, and audio/video operations |
-| Programmatic composition | Remotion or an alternative | Verify licensing and deployment implications before adoption |
-| TTS | Kokoro and/or Piper | Filipino voice quality must be tested |
-| Speech recognition | Whisper-compatible local implementation | Local transcription and subtitles |
-| Chess analysis | Stockfish | Local chess engine |
-| Database | SQLite | Local-first project metadata |
-| Storage | Local filesystem | User-owned storage |
-| Search | Official sources, RSS, and optionally self-hosted SearXNG | Upstream search may rate-limit; not guaranteed unlimited |
+### A. AI model gateway
 
-## 3. External services
+Purpose: provide access to external AI models for reasoning, prompt understanding, research synthesis, script/storyboard drafting, creative decisions, and supported tool calling.
 
-External services may be integrated only as optional adapters when:
-- They can be used without a payment method or paid commitment.
-- Their current free terms are verified.
-- Their quota and restrictions are disclosed.
-- They are disabled when unavailable or quota-exhausted.
-- They cannot trigger paid fallback.
-- Their use does not transmit private project material without user consent.
+- Kilo AI Gateway is the **candidate initial gateway**, not yet a verified or locked dependency.
+- Verify API compatibility, authentication, supported tool/function calling, model catalog, rate limits, free-model availability, data handling, and terms before implementation.
+- A gateway may expose hundreds of models, but catalog size does not prove that every model supports every modality or tool.
+- A language-model gateway does not automatically provide image, video, voice, or rendering capabilities.
+- The app must support replacing Kilo with another compatible gateway/provider without rewriting the Production Engine.
 
-Do not assume any provider's free tier is permanent. Re-check terms before integration and document the date and evidence.
+### B. Media-generation providers
 
-## 4. Provider router policy
+Separate external adapters are needed for:
+- Image generation/editing.
+- Video generation.
+- Text-to-speech and voice generation.
+- Music and sound-effect generation, if supported.
+- Optional stock media/catalog access.
+
+Each service must be evaluated independently for a genuinely usable free tier, no-card access, output rights, quality, quota, watermarking, commercial/personal-use restrictions, API access, and data policy. Do not assume Kilo's AI gateway includes these services.
+
+### C. Application-owned production capabilities
+
+The application itself owns:
+- Creator Agent and tool-calling loop.
+- Production Orchestrator and durable task graph.
+- Project format, database, asset references, versions, and history.
+- Scene graph and multi-track timeline.
+- Deterministic editing, compositing, transitions, captions, audio synchronization, and export orchestration.
+- Cache, reusable templates, Creator DNA, Creator Profiles, and Production Recipes.
+- Quality gates, provenance, permissions, and zero-spend enforcement.
+
+These capabilities are not replaced by an AI provider.
+
+## 3. External provider evaluation
+
+Before enabling any provider, record:
+- Exact provider and endpoint.
+- Supported modalities and operations.
+- API authentication requirements.
+- Whether a card or billing profile is required.
+- Current free quota and rate limits.
+- Whether the free tier can change or be withdrawn.
+- Watermarks, output quality, and maximum duration/resolution.
+- Rights, license, attribution, and permitted use.
+- Data retention, prompt logging, and model-training policy.
+- Geographic and account eligibility.
+- Failure behavior and replacement options.
+- Date and evidence of verification.
+
+Free model availability can change without notice. Runtime discovery must not be treated as permission to use a paid model.
+
+## 4. Provider router and zero-spend policy
 
 Each adapter declares:
 - Capability and supported operations.
-- Local/remote execution.
-- Model and version.
-- License and attribution requirements.
-- Hardware requirements.
+- Provider, model, and endpoint.
+- Free/paid classification and current quota.
+- Data sent externally and consent requirement.
+- License/attribution requirements.
 - Network requirement.
-- Quota and rate-limit information.
-- Cost class: local-no-service-fee, optional-free-quota, or paid-prohibited.
-- Data sent externally.
+- Rate limits and timeout behavior.
 - Fallback behavior.
-
-The router must reject any paid-prohibited provider under Strict $0, even if it is configured accidentally.
-
-## 5. Zero-spend enforcement
 
 Required safeguards:
 - Global hard spending limit of zero.
-- Paid providers disabled by default.
-- No automatic provider activation.
-- No automatic plan upgrades.
-- No billing setup flow in default configuration.
-- Explicit warning before any optional external data transfer.
-- Automated tests that prove paid adapters are blocked.
-- Audit log of provider selection and network calls.
-- Clear distinction between local compute cost and service billing.
+- Explicit allowlist of verified free endpoints/models.
+- Paid model IDs and paid endpoints rejected, not merely hidden in the UI.
+- Automatic paid fallback and automatic upgrade forbidden.
+- No billing activation or card enrollment flow in the default setup.
+- No silent provider switching if the replacement could incur cost or change data handling.
+- External transfer of private project material requires user consent.
+- Provider/model attribution shown for generated outputs.
+- Audit log of provider selection, requests, quota errors, and network operations.
+- Automated tests proving paid execution is blocked.
 
-Example policy configuration:
+Example policy:
 
 ```yaml
 budget_policy:
   mode: STRICT_ZERO
   currency: USD
   hard_spend_limit: 0
+  self_hosted_ai_required: false
+  external_ai_gateway: optional_free_only
+  media_generation_services: optional_verified_free_only
   paid_execution: blocked
+  paid_model_ids: rejected
   paid_fallback: forbidden
   automatic_billing: forbidden
   card_required_trials: forbidden
-  external_free_services: optional
-  external_free_quota_exhaustion: disable_or_local_fallback
-  owner_approval_for_network_data_transfer: true
+  quota_exhaustion: stop_or_offer_nonpaid_alternative
+  external_private_data_transfer: explicit_consent
 ```
 
-## 6. Cost categories that must not be confused
+## 5. Token and generation-cost efficiency
 
-- **Service billing:** must remain $0.
-- **Hardware:** existing desktop/Android capability is required; no purchase is assumed.
-- **Electricity and heat:** local compute still consumes energy.
-- **Storage:** local disk space is finite.
-- **Internet:** current research needs connectivity and may use existing internet service.
-- **Time and performance:** local generation/rendering may be slower than paid hosted systems.
+- Use AI for reasoning and decisions that genuinely need it; do not ask an LLM to perform deterministic media operations.
+- Store structured briefs, scripts, storyboards, production plans, and decisions so they do not need to be regenerated unnecessarily.
+- Reuse Creator DNA, Creator Profiles, Production Recipes, templates, and cached assets.
+- Use targeted revisions and dependency-aware regeneration.
+- Batch related reasoning requests where quality permits.
+- Keep prompts concise and pass only relevant project context.
+- Prefer deterministic editing, compositing, and assembly over repeated generative calls.
+- Track model/token usage and media-generation quotas per project.
+- Never claim that the entire workflow is token-free: external reasoning and generative media may consume provider quotas or paid credits. Paid use remains blocked.
 
-Strict $0 does not imply unlimited compute, unlimited storage, unlimited search, or frontier-model quality.
+## 6. Costs beyond API billing
 
-## 7. Hardware qualification
+Strict $0 service billing does not mean unlimited resources:
+- Internet access is needed for live research and remote services.
+- Desktop hardware, electricity, disk space, and time still matter.
+- External free quotas may be slow, limited, region-restricted, or withdrawn.
+- Rendering and deterministic editing may run on the user's existing devices; no paid cloud worker is mandatory.
+- If no free media provider is available, the application must explain which output cannot be generated and offer permitted alternatives such as user-supplied assets, reusable licensed assets, templates, or deterministic composition.
 
-Before selecting model sizes or promising local generation:
-- Record CPU, RAM, GPU model and VRAM, operating system, and free disk space.
-- Benchmark candidate LLMs, image models, TTS, and render workflows.
-- Select quantization and model sizes that fit safely.
-- Provide CPU fallback where feasible.
-- Do not make local video generation a required capability until hardware is qualified.
-- Prefer procedural 2D/3D and reusable assets over heavy generative video.
+## 7. Provider selection status
 
-## 8. Provider selection status
-
-No paid provider is approved as a dependency. No specific local model is yet final. Ollama, llama.cpp, ComfyUI, Blender, FFmpeg, Stockfish, Whisper, Kokoro, Piper, SQLite, and SearXNG are candidates subject to license, platform, hardware, and quality verification.
+- Kilo Gateway: proposed initial external AI gateway; not yet technically verified or approved as an exclusive dependency.
+- Other AI gateways: pluggable alternatives; evaluate only when needed.
+- Image/video/voice providers: not selected; require separate free-tier, rights, API, and quality verification.
+- No paid provider or service is approved.
+- No local AI model hosting is required by the product direction.
