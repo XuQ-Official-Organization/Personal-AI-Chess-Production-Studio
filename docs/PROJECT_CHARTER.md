@@ -75,3 +75,12 @@ Provide attribution and licensing metadata for imported and generated assets. Us
 ## 8. Success definition
 
 The product is successful when a user can request a video in natural language, have the system plan and execute the workflow with appropriate research and domain checks, edit the result manually or through targeted AI instructions, preserve the full editable project, and export a reliable finished video — while respecting Strict $0 and platform/hardware limits.
+
+
+## 9. Engine-first and controlled self-improvement
+
+The permanent architecture principle is **Engine-First, AI-Assisted, Provider-Optional**. Kilo is the preferred initial AI gateway candidate; the application owns its Creator Agent, Orchestrator, Production Engine, editing system, project state, and quality controls. External media providers are optional extensions used only when a documented capability gap cannot be met by native deterministic production, procedural techniques, available assets, or permitted tools.
+
+The Production Engine must improve through a controlled feedback-and-evaluation loop. It may learn from approved user corrections, production outcomes, QA results, failures, and operational metrics to improve reusable recipes, templates, presets, validation rules, caching, task scheduling, and workflow reliability.
+
+Self-improvement does not authorize autonomous source-code changes, security-policy changes, secrets changes, database migrations, paid actions, or production deployments. Material changes must be evaluated, versioned, explainable, reversible, and subject to appropriate user approval. Private project data must not be sent to external models or used for external model training without explicit informed consent.
