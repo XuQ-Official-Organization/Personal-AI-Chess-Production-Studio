@@ -172,3 +172,38 @@ Desktop:
 - No unrestricted shell/code execution based solely on model output.
 - User consent before sending private project data to external providers.
 - Strict $0 enforcement at the application boundary.
+
+
+## 8. Engine-first, AI-assisted, provider-optional policy
+
+The permanent direction is **Engine-First, AI-Assisted, Provider-Optional**.
+
+- Kilo AI Gateway is the preferred initial intelligence connection, subject to API, account, privacy, quota, and Strict $0 verification.
+- The Creator Agent, Orchestrator, project model, production tools, editor, and Production Engine are application-owned.
+- Native/deterministic production capabilities are the default whenever they can satisfy the requested result.
+- External image, video, voice, music, search, and storage services are optional capability extensions, not mandatory dependencies.
+- Do not integrate a provider merely because it exists. First document the capability gap, compare native implementation and existing tools, and verify cost, rights, API access, and data handling.
+- A missing optional provider must not disable project management, manual editing, deterministic animation, composition, or export from available assets.
+- Distinguish procedural creation, media processing, and generative synthesis. Do not claim deterministic rendering can synthesize photorealistic novel imagery or generative video without a suitable model/service.
+
+## 9. Self-Improving Production Engine
+
+The Production Engine must include a controlled Self-Improvement System. It improves production quality, reliability, efficiency, and reuse over time—not by autonomously rewriting or deploying application code.
+
+Improvement loop: capture permitted user corrections, approved edits, task failures, render/QA results and operational metrics; classify and diagnose; propose recipe/template/preset/validator/workflow improvements; evaluate against golden projects and regression tests; compare quality and efficiency; obtain approval for material changes; version and monitor; roll back regressions.
+
+Improvement areas include operational learning, creative recipes, quality validators, asset reuse/caching, dependency-aware scheduling, resource-aware settings, and explicit user-preference adaptation.
+
+Governance:
+- Never treat unreviewed output or model suggestions as ground truth.
+- Preserve original projects and immutable revision history.
+- Isolate experiments until they pass evaluation.
+- Explain what changed, why, evidence, expected effect, risks, and rollback.
+- Require approval for destructive, rights-sensitive, privacy-sensitive, security-sensitive, paid, external publishing, or otherwise material actions.
+- No autonomous source-code changes, production deployment, secrets changes, security-policy changes, or production database migrations.
+- No private project data sent to external models or used for external model training without explicit informed consent.
+- Support inspect, disable, export, and deletion controls for learning records.
+
+## 10. Kilo credential pool and quota-aware scheduling
+
+Multiple credentials for one provider may be managed, but they must not be represented as multiplied quota. Track the actual limit scope: key, account, organization, upstream provider, or shared pool. Detect authentication errors, per-key rate limits, shared quota exhaustion, and outages separately. Respect provider reset windows and Retry-After; requalify after reset using authoritative status or a safe check. Do not rotate credentials to evade provider limits or terms. If quota is shared, mark the shared pool unavailable rather than cycling keys. Keep secrets out of logs and allow manual disable/revoke.
