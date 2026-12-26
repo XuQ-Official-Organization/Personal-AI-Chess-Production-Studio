@@ -17,27 +17,32 @@ This register records user-approved decisions and separates them from recommenda
 | D-011 | Targeted AI revision must avoid unnecessary full-project regeneration. | Approved |
 | D-012 | Editable project data must be preserved after video export. | Approved |
 | D-013 | Strict $0 budget: no paid APIs, subscriptions, credits, card-required trials, or automatic billing. | Approved |
-| D-014 | Local-first, open-source, procedural, and reusable technologies are preferred. | Approved |
-| D-015 | External services may be optional only; they cannot be required for core operation. | Approved |
-| D-016 | No paid fallback or automatic provider upgrade. | Approved |
-| D-017 | Heavy rendering may run on Desktop while Android acts as controller/review client. | Approved direction |
-| D-018 | All modules require evidence-based verification before being marked complete. | Approved |
+| D-014 | The user does not want to self-host AI models; use external AI services through replaceable provider adapters. | Approved |
+| D-015 | The application owns its Creator Agent, Orchestrator, Production Engine, editor, project model, and execution policies. | Approved |
+| D-016 | AI models provide intelligence; they do not replace the application's persistent production workflow and project infrastructure. | Approved |
+| D-017 | Kilo AI Gateway is a candidate initial external AI gateway, not an exclusive or yet-verified dependency. | Proposed |
+| D-018 | External image, video, voice, and audio generation are separate provider capabilities and must be evaluated independently from an LLM gateway. | Approved architecture principle |
+| D-019 | External providers are optional and replaceable; the core project/editor/production system must not be a thin wrapper around one provider. | Approved |
+| D-020 | Paid execution, paid model routing, automatic upgrades, and paid fallback are forbidden under Strict $0. | Approved |
+| D-021 | Heavy rendering may run on Desktop while Android acts as controller/review client; paid cloud rendering is not mandatory. | Approved direction |
+| D-022 | All modules require evidence-based verification before being marked complete. | Approved |
 
 ## Recommendations not yet locked
 
 - Exact Android and Desktop frameworks.
-- Exact local LLM model(s) and quantization.
-- Exact image model and workflow.
-- Default Filipino TTS model/voice.
-- Exact research adapters and allowed sources.
+- Kilo Gateway API/authentication and tool-calling compatibility verification.
+- Exact alternative AI gateway(s), if needed.
+- Exact free external image, video, voice, and audio providers, if any meet the requirements.
+- Provider data-retention and privacy settings.
+- Final tool schema and permission model.
 - Final project file schema and synchronization protocol.
-- Exact hardware minimums and recommended profiles.
-- Whether Remotion is used, subject to license review.
+- Exact hardware expectations for local media processing and rendering.
 - Final packaging, update, and installation approach.
 
 ## Current verified state
 
 - Repository exists and is public.
 - Default branch observed: `main`.
-- Planning documentation is being added on a dedicated documentation branch.
+- Planning documentation is maintained on a dedicated documentation branch.
+- This update records architecture decisions only; it does not implement providers, engines, or application features.
 - No implementation or test evidence has been established by this documentation update.
