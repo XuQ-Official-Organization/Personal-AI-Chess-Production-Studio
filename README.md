@@ -3,17 +3,19 @@
 > **Project direction:** Universal Creator Studio with a specialized Chess Creator domain pack.  
 > **Platforms:** Android + Desktop.  
 > **Budget policy:** Strict $0 — no paid APIs, subscriptions, credit purchases, card-required trials, or automatic billing.  
+> **Architecture direction:** External AI models provide intelligence; the application-owned Creator Agent, Orchestrator, and Production Engine own execution and media-project workflows.  
 > **Current status:** Planning and documentation baseline only. No implementation or production readiness is implied.
 
 ## Documentation index
 
 - [Project Charter](docs/PROJECT_CHARTER.md) — vision, scope, principles, constraints, and terminology.
 - [System Architecture](docs/SYSTEM_ARCHITECTURE.md) — application, orchestration, provider adapters, engines, and platform design.
+- [AI Models vs. Production Engine](docs/AI_MODELS_AND_PRODUCTION_ENGINE.md) — the boundary between AI intelligence, gateway services, application agents, and production execution.
 - [Modules and Feature Catalogue](docs/MODULES_AND_FEATURES.md) — complete approved module inventory and capabilities.
 - [Creator DNA and Profiles](docs/CREATOR_DNA_AND_PROFILES.md) — permanent identity, reusable creator references, analysis, and mixing.
 - [Production Workflows](docs/PRODUCTION_WORKFLOWS.md) — topic-to-video automation, editing, revisions, QA, and export.
-- [Strict $0 Provider Strategy](docs/ZERO_BUDGET_PROVIDER_STRATEGY.md) — local-first stack, optional services, restrictions, and hardware realities.
-- [Data, Storage, Security and Rights](docs/DATA_STORAGE_SECURITY_AND_RIGHTS.md) — project format, local-first data, backup, privacy, licensing, and safety.
+- [Strict $0 Provider Strategy](docs/ZERO_BUDGET_PROVIDER_STRATEGY.md) — external-first AI access, optional media providers, restrictions, and cost realities.
+- [Data, Storage, Security and Rights](docs/DATA_STORAGE_SECURITY_AND_RIGHTS.md) — project format, storage, backup, privacy, licensing, and safety.
 - [Roadmap and Acceptance Criteria](docs/ROADMAP_AND_ACCEPTANCE.md) — implementation phases, test gates, and completion checklist.
 - [Decision Register](docs/DECISION_REGISTER.md) — approved decisions, open questions, and verification status.
 
@@ -25,10 +27,11 @@
 4. The app must support fully automated production, professional manual editing, and targeted AI revisions.
 5. Editable project data must be preserved independently of the exported video.
 6. Strict $0 is a hard constraint: paid execution is blocked by default and must never activate automatically.
-7. Prefer local models, open-source engines, procedural animation, reusable assets, and local storage.
-8. External services are optional enhancements, never mandatory runtime dependencies.
-9. Keep Android and Desktop as first-class application targets.
-10. Mark work complete only after implementation evidence and verification; planning approval is not implementation completion.
+7. Do not require users to self-host AI models or operate model infrastructure. Prefer external AI services behind provider adapters.
+8. The application-owned Creator Agent, Orchestrator, project system, and Production Engine must remain under our control and must not be replaced by a thin provider wrapper.
+9. External AI and media providers are replaceable adapters, not the application's identity or source of project truth.
+10. Keep Android and Desktop as first-class application targets.
+11. Mark work complete only after implementation evidence and verification; planning approval is not implementation completion.
 
 ## Status vocabulary
 
