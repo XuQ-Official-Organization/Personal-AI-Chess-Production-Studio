@@ -11,6 +11,7 @@
 - [Project Charter](docs/PROJECT_CHARTER.md) — vision, scope, principles, constraints, and terminology.
 - [System Architecture](docs/SYSTEM_ARCHITECTURE.md) — application, orchestration, provider adapters, engines, and platform design.
 - [AI Models vs. Production Engine](docs/AI_MODELS_AND_PRODUCTION_ENGINE.md) — the boundary between AI intelligence, gateway services, application agents, and production execution.
+- [Self-Improving Production Engine](docs/SELF_IMPROVING_PRODUCTION_ENGINE.md) — feedback loop, evaluation, controlled optimization, versioning, privacy, and rollback.
 - [Modules and Feature Catalogue](docs/MODULES_AND_FEATURES.md) — complete approved module inventory and capabilities.
 - [Creator DNA and Profiles](docs/CREATOR_DNA_AND_PROFILES.md) — permanent identity, reusable creator references, analysis, and mixing.
 - [Production Workflows](docs/PRODUCTION_WORKFLOWS.md) — topic-to-video automation, editing, revisions, QA, and export.
@@ -31,7 +32,9 @@
 8. The application-owned Creator Agent, Orchestrator, project system, and Production Engine must remain under our control and must not be replaced by a thin provider wrapper.
 9. External AI and media providers are replaceable adapters, not the application's identity or source of project truth.
 10. Keep Android and Desktop as first-class application targets.
-11. Mark work complete only after implementation evidence and verification; planning approval is not implementation completion.
+11. The permanent direction is Engine-First, AI-Assisted, Provider-Optional; external media providers are optional extensions admitted only for verified capability gaps.
+12. The Production Engine must improve through a controlled, measurable, reversible feedback loop; self-improvement does not authorize autonomous source-code changes or deployment.
+13. Mark work complete only after implementation evidence and verification; planning approval is not implementation completion.
 
 ## Status vocabulary
 
