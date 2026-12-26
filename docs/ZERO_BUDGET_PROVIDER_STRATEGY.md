@@ -142,3 +142,20 @@ Strict $0 service billing does not mean unlimited resources:
 - Image/video/voice providers: not selected; require separate free-tier, rights, API, and quality verification.
 - No paid provider or service is approved.
 - No local AI model hosting is required by the product direction.
+
+
+## 6. Revised direction: Engine-First, AI-Assisted, Provider-Optional
+
+The provider catalogue is a list of possible adapters, not a requirement to integrate every category. Kilo is the preferred initial AI gateway candidate for reasoning and supported tool calling. The app owns the Creator Agent, Orchestrator, Production Engine, editor, project data, deterministic tools, quality gates, and self-improvement system.
+
+External media providers are optional extensions only when a documented capability gap exists. Before adding one, establish the exact missing user capability, native/tool alternatives, API support, Strict $0 eligibility (including account/card requirements), quota, output rights, watermarking, privacy, data retention, and failure behavior.
+
+No provider category is mandatory merely because it appears in an earlier candidate list. Editing, assembling, and exporting projects from available assets must not require external generation APIs.
+
+## 7. Multiple credentials for one provider
+
+Support multiple credentials per provider as an operational feature, not a quota multiplier. Track whether limits apply per key, account, organization, upstream model provider, or shared pool. Quarantine credentials after authentication failure, rate limit, or outage; respect reset headers and cooldowns; requalify after reset. Do not rotate to evade shared quotas or terms. Never expose secrets in logs. No paid fallback or automatic billing.
+
+## 8. Self-improvement without mandatory paid providers
+
+The Self-Improvement System is application-owned. It learns from approved outcomes, corrections, QA results, and operational telemetry to improve recipes, presets, validators, task ordering, caching, and deterministic settings. Kilo may assist with analysis when available, but evidence capture, metrics, evaluation, versioning, and rollback belong to the application. Private project data requires explicit consent before external transfer or model training.
