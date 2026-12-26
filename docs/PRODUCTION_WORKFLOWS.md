@@ -120,3 +120,16 @@ LLMs may explain engine results but must not be treated as the source of legal m
 Support landscape, portrait, square, and custom exports; resolution/FPS/bitrate/codec/audio controls; thumbnail and metadata generation; and optional publishing adapters.
 
 Direct publishing is never automatic by default. Require explicit user approval before posting or modifying external accounts.
+
+
+## 8. Self-improvement workflow
+
+Capture explicit user feedback, approved manual corrections, QA failures, task outcomes, and operational metrics. Link each observation to the project version, task, scene, asset, engine/tool version, and recipe/configuration. Classify the issue, diagnose likely causes, and propose a reusable improvement such as a recipe, template, preset, validator, task order, cache rule, or deterministic setting.
+
+Evaluate proposals against golden projects, regression tests, correctness checks, rights rules, and Strict $0. Compare quality, consistency, duration, retries, asset reuse, and resource use against the approved baseline. Require approval for material changes; only explicitly pre-authorized low-risk reversible optimizations may activate automatically. Version, explain, audit, monitor, and roll back regressions.
+
+Learning must not silently overwrite projects or manual edits. Keep project-specific preferences separate from global Creator DNA and shared recipes. Users must be able to inspect, disable, export, or delete learning records. No autonomous source-code changes, security changes, secret changes, production migrations, paid actions, or deployment. AI-assisted analysis through Kilo is optional; evidence capture and deterministic evaluation must continue without it.
+
+## 9. Provider selection and quota-aware multi-key behavior
+
+Determine actual quota scope before scheduling. Distinguish invalid credentials, temporary outages, per-key rate limits, and shared account quota exhaustion. Respect reset headers and cooldowns; requalify after reset rather than assuming a timer proves availability. Do not cycle keys to evade shared limits or terms. If all credentials share an exhausted account quota, pause that provider pool. Keep secrets out of logs.
