@@ -152,3 +152,28 @@ All modules below are part of the approved scope. Implementation status is **Not
 - Accessibility and localization (Filipino and English baseline).
 - Privacy, licensing, provenance, and safety.
 - Automated, integration, performance, recovery, and platform tests.
+
+
+## 15. Self-Improvement and Production Intelligence
+
+- Production feedback and correction capture.
+- Root-cause analysis for failed tasks and QA defects.
+- Reusable recipe, template, preset, and workflow optimization.
+- Quality benchmark and regression-project library.
+- Controlled experiments and comparison of candidate configurations.
+- Versioned improvement proposals with evidence and explanations.
+- Approval policies for low-risk versus material changes.
+- Automatic regression detection and rollback/restore.
+- Production efficiency analytics: task duration, retries, cache hits, asset reuse, and render resource use.
+- User preference learning with explicit controls and separation between global Creator DNA and project-specific decisions.
+- Privacy boundaries, opt-out, export/deletion, and consent for external data transfer.
+- No autonomous application source-code modification, deployment, secrets modification, or paid execution.
+
+## 16. Provider Manager refinements
+
+- Multiple credentials per provider with encrypted storage.
+- Quota-scope awareness (credential, account, organization, upstream, or shared pool).
+- Health, rate-limit, reset, cooldown, and requalification states.
+- Capability-based routing and provider eligibility.
+- No quota-evasion rotation.
+- Optional provider adapters; absence of a media provider must not disable native production from available assets.
