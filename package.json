@@ -1,0 +1,27 @@
+{
+  "name": "personal-ai-chess-production-studio",
+  "version": "1.0.0",
+  "description": "> **Project direction:** Universal Creator Studio with a specialized Chess Creator domain pack.   > **Platforms:** Android + Desktop.   > **Budget policy:** Strict $0 — no paid APIs, subscriptions, credit purchases, card-required trials, or automatic billing.   > **Architecture direction:** External AI models provide intelligence; the application-owned Creator Agent, Orchestrator, and Production Engine own execution and media-project workflows.   > **Current status:** Planning and documentation baseline only. No implementation or production readiness is implied.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/XuQ-Official-Organization/Personal-AI-Chess-Production-Studio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/XuQ-Official-Organization/Personal-AI-Chess-Production-Studio/issues"
+  },
+  "homepage": "https://github.com/XuQ-Official-Organization/Personal-AI-Chess-Production-Studio#readme",
+  "dependencies": {
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "typescript": "^7.1.2"
+  }
+}
